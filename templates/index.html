@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeURL — Sistem Deteksi URL Berbahaya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: #0f1117;
+        color: #fff;
+        min-height: 100vh;
+      }
+
+      /* NAVBAR */
+      nav {
+        background: #1a1d27;
+        padding: 16px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #2a2d3a;
+      }
+      .logo {
+        font-size: 20px;
+        font-weight: 700;
+        color: #4f8ef7;
+      }
+      .logo span {
+        color: #fff;
+      }
+      .nav-links a {
+        color: #9ca3af;
+        text-decoration: none;
+        margin-left: 24px;
+        font-size: 14px;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: #fff;
+      }
+
+      /* HERO */
+      .hero {
+        text-align: center;
+        padding: 80px 20px 40px;
+      }
+      .badge {
+        display: inline-block;
+        background: rgba(79, 142, 247, 0.15);
+        color: #4f8ef7;
+        border: 1px solid rgba(79, 142, 247, 0.3);
+        border-radius: 99px;
+        padding: 6px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+      .hero h1 {
+        font-size: clamp(28px, 5vw, 52px);
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 16px;
+      }
+      .hero h1 span {
+        color: #4f8ef7;
+      }
+      .hero p {
+        color: #9ca3af;
+        font-size: 16px;
+        max-width: 520px;
+        margin: 0 auto 40px;
+        line-height: 1.7;
+      }
+
+      /* FORM */
+      .form-container {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .input-group {
+        display: flex;
+        gap: 12px;
+        background: #1a1d27;
+        border: 1px solid #2a2d3a;
+        border-radius: 16px;
+        padding: 8px;
+      }
+      .input-group input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #fff;
+        font-size: 15px;
+        padding: 10px 12px;
+        font-family: "Inter", sans-serif;
+      }
+      .input-group input::placeholder {
+        color: #4b5563;
+      }
+      .btn-check {
+        background: #4f8ef7;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 28px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+        font-family: "Inter", sans-serif;
+      }
+      .btn-check:hover {
+        background: #3b7de8;
+        transform: translateY(-1px);
+      }
+      .btn-check:disabled {
+        background: #374151;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* LOADING */
+      .loading {
+        display: none;
+        text-align: center;
+        margin-top: 24px;
+        color: #9ca3af;
+        font-size: 14px;
+      }
+      .spinner {
+        width: 24px;
+        height: 24px;
+        border: 3px solid #2a2d3a;
+        border-top-color: #4f8ef7;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin: 0 auto 12px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* STATS */
+      .stats {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 60px;
+        flex-wrap: wrap;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat-num {
+        font-size: 32px;
+        font-weight: 700;
+        color: #4f8ef7;
+      }
+      .stat-label {
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 4px;
+      }
+
+      /* FEATURES */
+      .features {
+        max-width: 900px;
+        margin: 80px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+      .feature-card {
+        background: #1a1d27;
+        border: 1px solid #2a2d3a;
+        border-radius: 16px;
+        padding: 28px;
+      }
+      .feature-icon {
+        font-size: 32px;
+        margin-bottom: 16px;
+      }
+      .feature-card h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .feature-card p {
+        font-size: 13px;
+        color: #6b7280;
+        line-height: 1.6;
+      }
+
+      /* RESULT INLINE */
+      .result-box {
+        display: none;
+        margin-top: 24px;
+        background: #1a1d27;
+        border: 1px solid #2a2d3a;
+        border-radius: 16px;
+        padding: 28px;
+        text-align: left;
+      }
+      .result-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .result-icon {
+        font-size: 48px;
+      }
+      .result-label {
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .result-label.aman {
+        color: #10b981;
+      }
+      .result-label.phishing {
+        color: #ef4444;
+      }
+      .result-label.berbahaya {
+        color: #f59e0b;
+      }
+      .result-url {
+        font-size: 13px;
+        color: #6b7280;
+        word-break: break-all;
+      }
+      .confidence-bar {
+        background: #0f1117;
+        border-radius: 99px;
+        height: 8px;
+        margin: 16px 0 8px;
+        overflow: hidden;
+      }
+      .confidence-fill {
+        height: 100%;
+        border-radius: 99px;
+        transition: width 1s ease;
+      }
+      .fill-aman {
+        background: #10b981;
+      }
+      .fill-phishing {
+        background: #ef4444;
+      }
+      .fill-berbahaya {
+        background: #f59e0b;
+      }
+      .confidence-text {
+        font-size: 13px;
+        color: #9ca3af;
+      }
+
+      /* PREVIEW */
+      .preview-section {
+        margin-top: 24px;
+        border-top: 1px solid #2a2d3a;
+        padding-top: 20px;
+      }
+      .preview-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #9ca3af;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .preview-content {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .preview-img {
+        width: 200px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+        background: #0f1117;
+        border: 1px solid #2a2d3a;
+      }
+      .preview-img-placeholder {
+        width: 200px;
+        height: 120px;
+        background: #0f1117;
+        border: 1px solid #2a2d3a;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4b5563;
+        font-size: 12px;
+      }
+      .preview-meta h4 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .preview-meta p {
+        font-size: 13px;
+        color: #6b7280;
+        line-height: 1.6;
+      }
+
+      /* ACTION BUTTONS */
+      .action-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s;
+      }
+      .btn-danger {
+        background: rgba(239, 68, 68, 0.15);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+      }
+      .btn-danger:hover {
+        background: rgba(239, 68, 68, 0.25);
+      }
+      .btn-warning {
+        background: rgba(245, 158, 11, 0.15);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+      .btn-warning:hover {
+        background: rgba(245, 158, 11, 0.25);
+      }
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        color: #9ca3af;
+        border: 1px solid #2a2d3a;
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+
+      /* TOAST */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #1a1d27;
+        border: 1px solid #2a2d3a;
+        border-radius: 12px;
+        padding: 14px 20px;
+        font-size: 14px;
+        display: none;
+        z-index: 9999;
+        color: #fff;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+      .toast.show {
+        display: block !important;
+      }
+      .result-label.judi {
+        color: #a855f7;
+      }
+      .result-label.dewasa {
+        color: #ec4899;
+      }
+      .confidence-fill.fill-judi {
+        background: #a855f7;
+      }
+      .confidence-fill.fill-dewasa {
+        background: #ec4899;
+      }
+
+      @media (max-width: 600px) {
+        nav {
+          padding: 16px 20px;
+        }
+        .preview-content {
+          grid-template-columns: 1fr;
+        }
+        .preview-img,
+        .preview-img-placeholder {
+          width: 100%;
+        }
+      }
+
+      /* ── ANIMASI ─────────────────────────────────────────────── */
+
+      /* Fade in dari bawah */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Fade in dari atas */
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Fade in biasa */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Glow pulse pada tombol */
+      @keyframes glowPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 8px rgba(79, 142, 247, 0.4);
+        }
+        50% {
+          box-shadow:
+            0 0 24px rgba(79, 142, 247, 0.8),
+            0 0 48px rgba(79, 142, 247, 0.3);
+        }
+      }
+
+      /* Float naik turun */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      /* Shimmer pada badge */
+      @keyframes shimmer {
+        0% {
+          background-position: -200% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      /* Counting number */
+      @keyframes countUp {
+        from {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Particle floating */
+      @keyframes particleFloat {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100px) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Gradient bergerak di background */
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Typing cursor blink */
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* Scan line effect */
+      @keyframes scanLine {
+        0% {
+          top: -5%;
+        }
+        100% {
+          top: 105%;
+        }
+      }
+
+      /* ── APPLY ANIMASI ───────────────────────────────────────── */
+
+      /* Background gradient bergerak */
+      body {
+        background: linear-gradient(-45deg, #0f1117, #0d1526, #0f1117, #111827);
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+      }
+
+      /* Navbar slide down */
+      nav {
+        animation: fadeInDown 0.6s ease forwards;
+      }
+
+      /* Badge shimmer */
+      .badge {
+        background: linear-gradient(90deg, rgba(79, 142, 247, 0.15) 0%, rgba(79, 142, 247, 0.35) 25%, rgba(79, 142, 247, 0.15) 50%);
+        background-size: 200% auto;
+        animation: shimmer 3s linear infinite;
+      }
+
+      /* Hero title animasi */
+      .hero h1 {
+        animation: fadeInUp 0.8s ease 0.2s both;
+      }
+
+      /* Hero paragraph animasi */
+      .hero p {
+        animation: fadeInUp 0.8s ease 0.4s both;
+      }
+
+      /* Form container animasi */
+      .form-container {
+        animation: fadeInUp 0.8s ease 0.6s both;
+      }
+
+      /* Tombol periksa glow */
+      .btn-check {
+        animation: glowPulse 2.5s ease-in-out infinite;
+      }
+
+      /* Stats animasi */
+      .stats {
+        animation: fadeInUp 0.8s ease 0.8s both;
+      }
+
+      /* Stat number float */
+      .stat-num {
+        animation: float 3s ease-in-out infinite;
+        display: inline-block;
+      }
+
+      /* Feature cards staggered */
+      .feature-card:nth-child(1) {
+        animation: fadeInUp 0.8s ease 1s both;
+      }
+      .feature-card:nth-child(2) {
+        animation: fadeInUp 0.8s ease 1.2s both;
+      }
+      .feature-card:nth-child(3) {
+        animation: fadeInUp 0.8s ease 1.4s both;
+      }
+      .feature-card:nth-child(4) {
+        animation: fadeInUp 0.8s ease 1.6s both;
+      }
+
+      /* Feature card hover */
+      .feature-card {
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .feature-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(79, 142, 247, 0.4);
+        box-shadow: 0 8px 32px rgba(79, 142, 247, 0.15);
+      }
+
+      /* Feature icon animasi pada hover */
+      .feature-icon {
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+      .feature-card:hover .feature-icon {
+        transform: scale(1.2) rotate(10deg);
+      }
+
+      /* Input focus animasi */
+      .input-group:focus-within {
+        border-color: rgba(79, 142, 247, 0.6);
+        box-shadow:
+          0 0 0 3px rgba(79, 142, 247, 0.1),
+          0 0 20px rgba(79, 142, 247, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      /* Result box animasi muncul */
+      .result-box {
+        animation: fadeInUp 0.5s ease forwards;
+      }
+
+      /* Tombol aksi hover */
+      .btn {
+        transition: all 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      /* ── PARTICLES ───────────────────────────────────────────── */
+      .particles-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(79, 142, 247, 0.6);
+        border-radius: 50%;
+        animation: particleFloat linear infinite;
+      }
+
+      /* Semua konten di atas particles */
+      nav,
+      .hero,
+      .features,
+      .toast {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── TYPING EFFECT ───────────────────────────────────────── */
+      .typed-text::after {
+        content: "|";
+        animation: blink 1s step-end infinite;
+        color: #4f8ef7;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Safe<span>URL</span></div>
+      <div class="nav-links">
+        <a href="/">Beranda</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/blocked">URL Diblokir</a>
+        <a href="/history">Riwayat</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="badge">🛡️ Powered by Machine Learning</div>
+      <h1>Periksa Keamanan <span>URL</span><br />Sebelum Membukanya</h1>
+      <p>Deteksi phishing, konten berbahaya, dan ancaman siber lainnya secara otomatis menggunakan AI yang dilatih dengan lebih dari 1 juta data URL.</p>
+
+      <div class="form-container">
+        <div class="input-group">
+          <input type="text" id="urlInput" placeholder="Masukkan URL yang ingin diperiksa... (contoh: https://google.com)" />
+          <button class="btn-check" id="checkBtn" onclick="checkURL()">🔍 Periksa</button>
+        </div>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p id="loadingText">Menganalisis URL...</p>
+        </div>
+
+        <div class="result-box" id="resultBox">
+          <div class="result-header">
+            <div class="result-icon" id="resultIcon"></div>
+            <div>
+              <div class="result-label" id="resultLabel"></div>
+              <div class="result-url" id="resultURL"></div>
+            </div>
+          </div>
+
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="confidenceFill" style="width: 0%"></div>
+          </div>
+          <div class="confidence-text" id="confidenceText"></div>
+
+          <div class="preview-section">
+            <div class="preview-title">👁️ Pratinjau Konten</div>
+            <div class="preview-content" id="previewContent">
+              <div class="preview-img-placeholder">Memuat...</div>
+              <div class="preview-meta">
+                <h4>Mengambil informasi halaman...</h4>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-buttons" id="actionButtons"></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">{{ total }}</div>
+          <div class="stat-label">URL Diperiksa</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" style="color: #10b981">{{ aman }}</div>
+          <div class="stat-label">URL Aman</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" style="color: #ef4444">{{ phishing }}</div>
+          <div class="stat-label">Phishing</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" style="color: #f59e0b">{{ berbahaya }}</div>
+          <div class="stat-label">Berbahaya</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>Machine Learning</h3>
+        <p>Dilatih dengan 1,4 juta data URL menggunakan Random Forest dengan akurasi 92% untuk mendeteksi ancaman secara real-time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👁️</div>
+        <h3>Pratinjau Konten</h3>
+        <p>Lihat isi halaman web sebelum membukanya. Sistem mengambil judul, deskripsi, dan screenshot secara aman dari sisi server.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚫</div>
+        <h3>Blokir URL</h3>
+        <p>Tandai URL berbahaya agar tidak dibuka kembali. Daftar blokir tersimpan di browser kamu tanpa perlu akun atau login.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Laporan Komunitas</h3>
+        <p>Laporkan URL berbahaya yang kamu temukan untuk memperingatkan pengguna lain secara kolektif.</p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      let currentURL = "";
+      let currentLabel = "";
+
+      // Enter key
+      document.getElementById("urlInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") checkURL();
+      });
+
+      async function checkURL() {
+        let url = document.getElementById("urlInput").value.trim();
+        if (!url) {
+          showToast("⚠️ Masukkan URL terlebih dahulu!");
+          return;
+        }
+
+        // Cek daftar blokir personal
+        const blocked = JSON.parse(localStorage.getItem("blockedURLs") || "[]");
+        const domain = extractDomain(url);
+        const isBlocked = blocked.some((b) => b.url === url || b.domain === domain);
+        if (isBlocked) {
+          showToast("🚫 URL ini ada dalam daftar blokir personalmu!");
+        }
+
+        currentURL = url;
+        document.getElementById("checkBtn").disabled = true;
+        document.getElementById("loading").style.display = "block";
+        document.getElementById("resultBox").style.display = "none";
+        document.getElementById("loadingText").textContent = "Menganalisis URL...";
+
+        try {
+          // Prediksi
+          const res = await fetch("/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url }),
+          });
+          const data = await res.json();
+
+          if (data.error) {
+            showToast("❌ Error: " + data.error);
+            return;
+          }
+
+          currentURL = data.url;
+          currentLabel = data.result.label;
+          showResult(data.result, data.url);
+
+          // Load preview
+          document.getElementById("loadingText").textContent = "Mengambil pratinjau konten...";
+          loadPreview(data.url);
+        } catch (e) {
+          showToast("❌ Gagal terhubung ke server");
+        } finally {
+          document.getElementById("checkBtn").disabled = false;
+          document.getElementById("loading").style.display = "none";
+        }
+      }
+
+      function showResult(result, url) {
+        const icons = {
+          aman: "✅",
+          phishing: "🎣",
+          berbahaya: "⚠️",
+        };
+        const labels = {
+          aman: "URL Aman",
+          phishing: "Phishing Terdeteksi!",
+          berbahaya: "Konten Berbahaya!",
+        };
+
+        // Tambahan label untuk konten warning
+        let displayLabel = labels[result.label] || result.label;
+        let displayIcon = icons[result.label] || "❓";
+
+        if (result.label === "aman" && result.content_warning === "judi") {
+          displayLabel = "Aman — Tapi Berisi Konten Judi!";
+          displayIcon = "🎰";
+        } else if (result.label === "aman" && result.content_warning === "dewasa") {
+          displayLabel = "Aman — Tapi Berisi Konten Dewasa!";
+          displayIcon = "🔞";
+        }
+
+        document.getElementById("resultIcon").textContent = displayIcon;
+        document.getElementById("resultLabel").textContent = displayLabel;
+
+        // Warna khusus untuk konten warning
+        let labelClass = "result-label " + result.label;
+        if (result.content_warning === "judi") labelClass = "result-label judi";
+        if (result.content_warning === "dewasa") labelClass = "result-label dewasa";
+        document.getElementById("resultLabel").className = labelClass;
+        document.getElementById("resultURL").textContent = url;
+
+        const fill = document.getElementById("confidenceFill");
+        fill.style.width = "0%";
+        fill.className = "confidence-fill fill-" + (result.content_warning === "judi" ? "judi" : result.content_warning === "dewasa" ? "dewasa" : result.label);
+        setTimeout(() => {
+          fill.style.width = result.confidence + "%";
+        }, 100);
+        document.getElementById("confidenceText").textContent = `Tingkat keyakinan model: ${result.confidence}%`;
+
+        // Action buttons
+        const btns = document.getElementById("actionButtons");
+        btns.innerHTML = `
+      <button class="btn btn-danger" onclick="blockURL()">🚫 Blokir URL Ini</button>
+      <button class="btn btn-warning" onclick="reportURL()">📢 Laporkan ke Komunitas</button>
+      <button class="btn btn-secondary" onclick="copyURL()">📋 Salin URL</button>
+    `;
+
+        document.getElementById("resultBox").style.display = "block";
+        sessionStorage.setItem("lastResult", JSON.stringify({ url: url, result: result }));
+      }
+
+      async function loadPreview(url) {
+        try {
+          const res = await fetch("/preview", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url }),
+          });
+          const data = await res.json();
+
+          let imgHTML = data.accessible && data.screenshot ? `<img class="preview-img" src="${data.screenshot}" onerror="this.style.display='none'" alt="Screenshot">` : `<div class="preview-img-placeholder">📵 Tidak dapat diakses</div>`;
+
+          document.getElementById("previewContent").innerHTML = `
+        ${imgHTML}
+        <div class="preview-meta">
+          <h4>${data.title || "Tidak ada judul"}</h4>
+          <p>${data.description || data.text_preview || "Tidak ada deskripsi tersedia."}</p>
+        </div>
+      `;
+        } catch (e) {
+          document.getElementById("previewContent").innerHTML = `
+        <div class="preview-img-placeholder">❌ Gagal</div>
+        <div class="preview-meta"><p>Pratinjau tidak tersedia.</p></div>
+      `;
+        }
+      }
+
+      function blockURL() {
+        if (!currentURL) {
+          showNotification("⚠️ Tidak ada URL yang sedang diperiksa!", "warning");
+          return;
+        }
+
+        const blocked = JSON.parse(localStorage.getItem("blockedURLs") || "[]");
+        const domain = extractDomain(currentURL);
+
+        if (blocked.some((b) => b.url === currentURL)) {
+          showNotification("ℹ️ URL ini sudah ada di daftar blokir", "warning");
+          return;
+        }
+
+        blocked.push({
+          url: currentURL,
+          domain: domain,
+          category: currentLabel,
+          timestamp: new Date().toLocaleString("id-ID"),
+        });
+
+        localStorage.setItem("blockedURLs", JSON.stringify(blocked));
+        showNotification("🚫 URL berhasil diblokir! Lihat di halaman URL Diblokir.", "success");
+      }
+
+      async function reportURL() {
+        if (!currentURL) {
+          showNotification("⚠️ Tidak ada URL yang sedang diperiksa!", "warning");
+          return;
+        }
+
+        // Tampilkan loading di tombol
+        const btn = document.querySelector('[onclick="reportURL()"]');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = "⏳ Mengirim laporan...";
+        btn.disabled = true;
+
+        try {
+          const res = await fetch("/report", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: currentURL, category: currentLabel }),
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            showNotification(data.message || "📢 Laporan berhasil dikirim!", "success");
+            btn.innerHTML = "✅ Sudah Dilaporkan";
+          } else {
+            showNotification("❌ Gagal mengirim laporan", "error");
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+          }
+        } catch (e) {
+          showNotification("❌ Gagal terhubung ke server", "error");
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
+      }
+
+      function copyURL() {
+        navigator.clipboard.writeText(currentURL);
+        showToast("📋 URL disalin!");
+      }
+
+      function extractDomain(url) {
+        try {
+          return new URL(url).hostname;
+        } catch {
+          return url;
+        }
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.style.display = "block";
+        t.style.opacity = "1";
+        t.classList.add("show");
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => {
+          t.classList.remove("show");
+          t.style.display = "none";
+        }, 4000);
+      }
+
+      function showNotification(msg, type = "success") {
+        const existing = document.getElementById("notification-popup");
+        if (existing) existing.remove();
+
+        const colors = {
+          success: { bg: "#0d2e1a", border: "#10b981", icon: "✅", text: "#10b981" },
+          error: { bg: "#2e0d0d", border: "#ef4444", icon: "❌", text: "#ef4444" },
+          warning: { bg: "#2e1f0d", border: "#f59e0b", icon: "⚠️", text: "#f59e0b" },
+        };
+        const c = colors[type] || colors.success;
+
+        const notif = document.createElement("div");
+        notif.id = "notification-popup";
+        notif.style.cssText = `
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: ${c.bg};
+      border: 1px solid ${c.border};
+      border-left: 4px solid ${c.border};
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      z-index: 99999;
+      max-width: 380px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    `;
+
+        notif.innerHTML = `
+      <span style="font-size:20px;flex-shrink:0">${c.icon}</span>
+      <div style="flex:1">
+        <div style="font-weight:600;color:${c.text};margin-bottom:4px">
+          ${type === "success" ? "Berhasil!" : type === "error" ? "Gagal!" : "Perhatian!"}
+        </div>
+        <div style="color:#d1d5db;font-size:13px;line-height:1.5">${msg}</div>
+      </div>
+      <span style="color:#6b7280;font-size:16px;cursor:pointer;flex-shrink:0" onclick="this.parentElement.remove()">✕</span>
+    `;
+
+        if (!document.getElementById("notif-style")) {
+          const style = document.createElement("style");
+          style.id = "notif-style";
+          style.textContent = `
+        @keyframes slideInRight {
+          from { opacity: 0; transform: translateX(100px); }
+          to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideOutRight {
+          from { opacity: 1; transform: translateX(0); }
+          to   { opacity: 0; transform: translateX(100px); }
+        }
+      `;
+          document.head.appendChild(style);
+        }
+
+        notif.style.animation = "slideInRight 0.4s ease forwards";
+        document.body.appendChild(notif);
+
+        notif.addEventListener("click", () => {
+          notif.style.animation = "slideOutRight 0.3s ease forwards";
+          setTimeout(() => notif.remove(), 300);
+        });
+
+        setTimeout(() => {
+          if (document.getElementById("notification-popup")) {
+            notif.style.animation = "slideOutRight 0.3s ease forwards";
+            setTimeout(() => notif.remove(), 300);
+          }
+        }, 5000);
+      }
+    </script>
+  </body>
+</html>

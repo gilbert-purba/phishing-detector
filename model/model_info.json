@@ -1,0 +1,35 @@
+{
+  "best_model": "random_forest",
+  "rf_accuracy": 0.920749666660033,
+  "xgb_accuracy": 0.9022169595414834,
+  "classes": [
+    "aman",
+    "berbahaya",
+    "phishing"
+  ],
+  "feature_names": [
+    "url_length",
+    "domain_length",
+    "subdomain_count",
+    "has_https",
+    "has_at_symbol",
+    "has_double_slash",
+    "has_hyphen",
+    "dot_count",
+    "hyphen_count",
+    "slash_count",
+    "is_ip",
+    "digit_count",
+    "digit_ratio",
+    "letter_count",
+    "has_suspicious_word",
+    "path_length",
+    "query_length",
+    "has_query",
+    "has_port",
+    "tld_length",
+    "query_param_count",
+    "letter_ratio"
+  ],
+  "total_data": 1004976
+}

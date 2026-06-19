@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+data/history.json
+data/community_reports.json
+model/random_forest.pkl
+model/xgboost.pkl
+get-pip.py
+init_keywords.py

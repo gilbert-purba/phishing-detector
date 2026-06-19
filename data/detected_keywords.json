@@ -1,0 +1,617 @@
+{
+  "keywords": [
+    {
+      "keyword": "slot",
+      "type": "judi",
+      "count": 51,
+      "first_seen": "2026-05-01 08:00:00",
+      "last_seen": "2026-06-11 13:47:25",
+      "urls": [
+        "http://slot88.com",
+        "https://slot88.com",
+        "http://slot888.com",
+        "http://jackpot-slot-gacor-777.example.com",
+        "http://jackpot-slot-gacor-777.com",
+        "http://jackpot-slot-gacor-777.com",
+        "https://www.zeus88.com/slots/advantplay"
+      ]
+    },
+    {
+      "keyword": "login",
+      "type": "phishing",
+      "count": 48,
+      "first_seen": "2026-05-01 10:00:00",
+      "last_seen": "2026-06-11 13:49:29",
+      "urls": [
+        "http://paypal-login.com",
+        "http://paypal.login-security.example.com",
+        "http://192.168.1.100/paypal/login",
+        "http://192.168.1.100/paypal/login",
+        "https://1xbet.mobi/en/user/login",
+        "https://1xbet.mobi/en/user/login",
+        "https://1xbet.mobi/en/user/login"
+      ]
+    },
+    {
+      "keyword": "gacor",
+      "type": "judi",
+      "count": 41,
+      "first_seen": "2026-05-02 09:00:00",
+      "last_seen": "2026-06-11 13:32:40",
+      "urls": [
+        "http://slotgacor.net",
+        "http://jackpot-slot-gacor-777.example.com",
+        "http://jackpot-slot-gacor-777.com",
+        "http://jackpot-slot-gacor-777.com"
+      ]
+    },
+    {
+      "keyword": "bokep",
+      "type": "dewasa",
+      "count": 36,
+      "first_seen": "2026-05-01 09:00:00",
+      "last_seen": "2026-06-11 14:03:37",
+      "urls": [
+        "http://bokep-viral.net",
+        "http://bokep-viral-indo.example.com"
+      ]
+    },
+    {
+      "keyword": "verify",
+      "type": "phishing",
+      "count": 35,
+      "first_seen": "2026-05-02 11:00:00",
+      "last_seen": "2026-05-28 12:00:00",
+      "urls": [
+        "http://verify-account.com"
+      ]
+    },
+    {
+      "keyword": "togel",
+      "type": "judi",
+      "count": 32,
+      "first_seen": "2026-05-03 10:00:00",
+      "last_seen": "2026-05-27 15:00:00",
+      "urls": [
+        "http://togel4d.net"
+      ]
+    },
+    {
+      "keyword": "secure",
+      "type": "phishing",
+      "count": 30,
+      "first_seen": "2026-05-03 12:00:00",
+      "last_seen": "2026-05-27 13:00:00",
+      "urls": [
+        "http://secure-banking.net"
+      ]
+    },
+    {
+      "keyword": "casino",
+      "type": "judi",
+      "count": 29,
+      "first_seen": "2026-05-05 12:00:00",
+      "last_seen": "2026-06-11 13:29:45",
+      "urls": [
+        "http://casino-online.com",
+        "http://casino-poker-sportsbook.example.com",
+        "http://casino-poker-sportsbook.example.com",
+        "http://casino-poker-sportsbook.example.com",
+        "http://casino-poker-sportsbook.example.com"
+      ]
+    },
+    {
+      "keyword": "maxwin",
+      "type": "judi",
+      "count": 28,
+      "first_seen": "2026-05-04 11:00:00",
+      "last_seen": "2026-05-27 16:00:00",
+      "urls": [
+        "http://slot-maxwin.com"
+      ]
+    },
+    {
+      "keyword": "xxx",
+      "type": "dewasa",
+      "count": 28,
+      "first_seen": "2026-05-02 10:00:00",
+      "last_seen": "2026-05-27 11:00:00",
+      "urls": [
+        "http://xxx-video.com"
+      ]
+    },
+    {
+      "keyword": "account",
+      "type": "phishing",
+      "count": 27,
+      "first_seen": "2026-05-04 13:00:00",
+      "last_seen": "2026-05-27 14:00:00",
+      "urls": [
+        "http://account-update.com"
+      ]
+    },
+    {
+      "keyword": "poker",
+      "type": "judi",
+      "count": 27,
+      "first_seen": "2026-05-06 13:00:00",
+      "last_seen": "2026-06-11 13:29:45",
+      "urls": [
+        "http://poker-online.com",
+        "http://casino-poker-sportsbook.example.com",
+        "http://casino-poker-sportsbook.example.com",
+        "http://casino-poker-sportsbook.example.com",
+        "https://poker123.net",
+        "http://casino-poker-sportsbook.example.com"
+      ]
+    },
+    {
+      "keyword": "banking",
+      "type": "phishing",
+      "count": 26,
+      "first_seen": "2026-05-06 15:00:00",
+      "last_seen": "2026-06-11 13:02:25",
+      "urls": [
+        "http://banking-secure.com",
+        "http://banking-update-example.org,,",
+        "http://banking-update-example.hugj.org",
+        "https://banking-verification.example.org/auth",
+        "https://banking-verification.example.org/auth001?",
+        "https://banking-verification.org/auth001?",
+        "https://banking-verification-xo11we.org/auth001?"
+      ]
+    },
+    {
+      "keyword": "malware",
+      "type": "berbahaya",
+      "count": 26,
+      "first_seen": "2026-05-01 11:00:00",
+      "last_seen": "2026-06-19 19:33:55",
+      "urls": [
+        "http://malware-download.com",
+        "http://malware.testing.google.test/testing/malware/",
+        "http://malware.testing.google.test/testing/malware/",
+        "http://malware.testing.google.test/testing/malware/",
+        "http://malware.testing.google.test/testing/malware/",
+        "http://malware.testing.google.test/testing/malware/",
+        "http://malware.testing.google.test/testing/malware/"
+      ]
+    },
+    {
+      "keyword": "porn",
+      "type": "dewasa",
+      "count": 25,
+      "first_seen": "2026-05-03 11:00:00",
+      "last_seen": "2026-06-11 13:37:55",
+      "urls": [
+        "http://porn-site.net",
+        "http://pornhub.com"
+      ]
+    },
+    {
+      "keyword": "confirm",
+      "type": "phishing",
+      "count": 23,
+      "first_seen": "2026-05-05 14:00:00",
+      "last_seen": "2026-05-26 15:00:00",
+      "urls": [
+        "http://confirm-payment.net"
+      ]
+    },
+    {
+      "keyword": "adult",
+      "type": "dewasa",
+      "count": 21,
+      "first_seen": "2026-05-05 13:00:00",
+      "last_seen": "2026-06-11 12:47:18",
+      "urls": [
+        "http://adult-content.net",
+        "http://adult-content.example.com",
+        "http://adult-content.example.com",
+        "http://adult-content.example.com",
+        "http://adult-content.example.com",
+        "http://adult-content.example.com",
+        "http://adult-content.example.com"
+      ]
+    },
+    {
+      "keyword": "paypal",
+      "type": "phishing",
+      "count": 21,
+      "first_seen": "2026-05-07 16:00:00",
+      "last_seen": "2026-06-11 13:03:06",
+      "urls": [
+        "http://paypal-verify.net",
+        "http://paypal.login-security.example.com",
+        "http://192.168.1.100/paypal/login",
+        "http://192.168.1.100/paypal/login"
+      ]
+    },
+    {
+      "keyword": "zeus",
+      "type": "judi",
+      "count": 21,
+      "first_seen": "2026-05-08 15:00:00",
+      "last_seen": "2026-06-11 13:47:25",
+      "urls": [
+        "http://zeus-slot.net",
+        "http://zeus88.com",
+        "http://zeus888.com",
+        "https://www.zeus88.com/slots/advantplay"
+      ]
+    },
+    {
+      "keyword": "scatter",
+      "type": "judi",
+      "count": 20,
+      "first_seen": "2026-05-07 14:00:00",
+      "last_seen": "2026-05-25 16:00:00",
+      "urls": [
+        "http://scatter-slot.com"
+      ]
+    },
+    {
+      "keyword": "nsfw",
+      "type": "dewasa",
+      "count": 20,
+      "first_seen": "2026-05-04 12:00:00",
+      "last_seen": "2026-06-11 13:05:15",
+      "urls": [
+        "http://nsfw-content.com",
+        "http://nsfw-mature-content.example.com",
+        "http://nsfw-mature-content.example.com"
+      ]
+    },
+    {
+      "keyword": "mahjong",
+      "type": "judi",
+      "count": 17,
+      "first_seen": "2026-05-09 16:00:00",
+      "last_seen": "2026-05-24 18:00:00",
+      "urls": [
+        "http://mahjong-ways.com"
+      ]
+    },
+    {
+      "keyword": "jackpot",
+      "type": "judi",
+      "count": 17,
+      "first_seen": "2026-05-11 08:00:00",
+      "last_seen": "2026-06-11 13:32:40",
+      "urls": [
+        "http://jackpot-slot.com",
+        "http://jackpot-slot-gacor-777.example.com",
+        "http://jackpot-slot-gacor-777.com",
+        "http://jackpot-slot-gacor-777.com"
+      ]
+    },
+    {
+      "keyword": "password",
+      "type": "phishing",
+      "count": 16,
+      "first_seen": "2026-05-08 17:00:00",
+      "last_seen": "2026-05-25 18:00:00",
+      "urls": [
+        "http://reset-password.com"
+      ]
+    },
+    {
+      "keyword": "update",
+      "type": "phishing",
+      "count": 16,
+      "first_seen": "2026-05-09 08:00:00",
+      "last_seen": "2026-06-11 12:40:00",
+      "urls": [
+        "http://account-update.net",
+        "http://banking-update-example.org,,",
+        "http://banking-update-example.hugj.org"
+      ]
+    },
+    {
+      "keyword": "pragmatic",
+      "type": "judi",
+      "count": 15,
+      "first_seen": "2026-05-10 17:00:00",
+      "last_seen": "2026-05-24 19:00:00",
+      "urls": [
+        "http://pragmatic-play.net"
+      ]
+    },
+    {
+      "keyword": "hack",
+      "type": "berbahaya",
+      "count": 15,
+      "first_seen": "2026-05-02 12:00:00",
+      "last_seen": "2026-05-27 13:00:00",
+      "urls": [
+        "http://hack-tool.net"
+      ]
+    },
+    {
+      "keyword": "onlyfans",
+      "type": "dewasa",
+      "count": 13,
+      "first_seen": "2026-05-06 14:00:00",
+      "last_seen": "2026-05-25 15:00:00",
+      "urls": [
+        "http://onlyfans-leak.com"
+      ]
+    },
+    {
+      "keyword": "sportsbook",
+      "type": "judi",
+      "count": 13,
+      "first_seen": "2026-05-15 12:00:00",
+      "last_seen": "2026-06-11 13:29:45",
+      "urls": [
+        "http://sportsbook-online.com",
+        "http://casino-poker-sportsbook.example.com",
+        "http://casino-poker-sportsbook.example.com",
+        "http://casino-poker-sportsbook.example.com",
+        "http://casino-poker-sportsbook.example.com"
+      ]
+    },
+    {
+      "keyword": "taruhan",
+      "type": "judi",
+      "count": 12,
+      "first_seen": "2026-05-12 09:00:00",
+      "last_seen": "2026-05-23 11:00:00",
+      "urls": [
+        "http://taruhan-bola.net"
+      ]
+    },
+    {
+      "keyword": "signin",
+      "type": "phishing",
+      "count": 12,
+      "first_seen": "2026-05-10 09:00:00",
+      "last_seen": "2026-05-24 10:00:00",
+      "urls": [
+        "http://google-signin.com"
+      ]
+    },
+    {
+      "keyword": "exploit",
+      "type": "berbahaya",
+      "count": 12,
+      "first_seen": "2026-05-03 13:00:00",
+      "last_seen": "2026-05-27 14:00:00",
+      "urls": [
+        "http://exploit-kit.com"
+      ]
+    },
+    {
+      "keyword": "mature",
+      "type": "dewasa",
+      "count": 12,
+      "first_seen": "2026-05-07 15:00:00",
+      "last_seen": "2026-06-11 13:05:15",
+      "urls": [
+        "http://mature-content.net",
+        "http://nsfw-mature-content.example.com",
+        "http://nsfw-mature-content.example.com"
+      ]
+    },
+    {
+      "keyword": "bandar",
+      "type": "judi",
+      "count": 11,
+      "first_seen": "2026-05-13 10:00:00",
+      "last_seen": "2026-05-22 12:00:00",
+      "urls": [
+        "http://bandar-togel.com"
+      ]
+    },
+    {
+      "keyword": "judi",
+      "type": "judi",
+      "count": 10,
+      "first_seen": "2026-05-14 11:00:00",
+      "last_seen": "2026-05-22 13:00:00",
+      "urls": [
+        "http://judi-online.net"
+      ]
+    },
+    {
+      "keyword": "credential",
+      "type": "phishing",
+      "count": 10,
+      "first_seen": "2026-05-11 10:00:00",
+      "last_seen": "2026-05-23 11:00:00",
+      "urls": [
+        "http://credential-update.net"
+      ]
+    },
+    {
+      "keyword": "crack",
+      "type": "berbahaya",
+      "count": 10,
+      "first_seen": "2026-05-04 14:00:00",
+      "last_seen": "2026-05-26 15:00:00",
+      "urls": [
+        "http://software-crack.net"
+      ]
+    },
+    {
+      "keyword": "bet",
+      "type": "judi",
+      "count": 10,
+      "first_seen": "2026-06-11 13:10:02",
+      "last_seen": "2026-06-11 13:49:48",
+      "urls": [
+        "https://1xbet.com/en",
+        "https://ma-1xbet.com/en/live",
+        "https://ma-1xbet.com/en/live",
+        "https://1xbet.com/en",
+        "https://1xbet.mobi/en/user/login",
+        "https://1xbet.mobi/en/user/login",
+        "https://heylink.me/tri7bet-asli/",
+        "https://heylink.me/tri7bet-asli/",
+        "https://1xbet.mobi/en/user/login",
+        "https://1xbet.en"
+      ]
+    },
+    {
+      "keyword": "hentai",
+      "type": "dewasa",
+      "count": 9,
+      "first_seen": "2026-05-08 16:00:00",
+      "last_seen": "2026-05-24 17:00:00",
+      "urls": [
+        "http://hentai-site.com"
+      ]
+    },
+    {
+      "keyword": "amazon",
+      "type": "phishing",
+      "count": 9,
+      "first_seen": "2026-05-12 11:00:00",
+      "last_seen": "2026-05-23 12:00:00",
+      "urls": [
+        "http://amazon-verify.com"
+      ]
+    },
+    {
+      "keyword": "olympus",
+      "type": "judi",
+      "count": 8,
+      "first_seen": "2026-05-16 13:00:00",
+      "last_seen": "2026-05-21 15:00:00",
+      "urls": [
+        "http://olympus-slot.net"
+      ]
+    },
+    {
+      "keyword": "nude",
+      "type": "dewasa",
+      "count": 8,
+      "first_seen": "2026-05-09 17:00:00",
+      "last_seen": "2026-05-24 18:00:00",
+      "urls": [
+        "http://nude-photos.net"
+      ]
+    },
+    {
+      "keyword": "microsoft",
+      "type": "phishing",
+      "count": 8,
+      "first_seen": "2026-05-13 12:00:00",
+      "last_seen": "2026-05-22 13:00:00",
+      "urls": [
+        "http://microsoft-login.net"
+      ]
+    },
+    {
+      "keyword": "trojan",
+      "type": "berbahaya",
+      "count": 8,
+      "first_seen": "2026-05-05 15:00:00",
+      "last_seen": "2026-05-26 16:00:00",
+      "urls": [
+        "http://trojan-download.com"
+      ]
+    },
+    {
+      "keyword": "bonanza",
+      "type": "judi",
+      "count": 7,
+      "first_seen": "2026-05-17 14:00:00",
+      "last_seen": "2026-05-20 16:00:00",
+      "urls": [
+        "http://bonanza-slot.com"
+      ]
+    },
+    {
+      "keyword": "strip",
+      "type": "dewasa",
+      "count": 7,
+      "first_seen": "2026-05-10 08:00:00",
+      "last_seen": "2026-05-23 09:00:00",
+      "urls": [
+        "http://strip-club.com"
+      ]
+    },
+    {
+      "keyword": "apple",
+      "type": "phishing",
+      "count": 7,
+      "first_seen": "2026-05-14 13:00:00",
+      "last_seen": "2026-05-22 14:00:00",
+      "urls": [
+        "http://apple-id-verify.com"
+      ]
+    },
+    {
+      "keyword": "ransomware",
+      "type": "berbahaya",
+      "count": 6,
+      "first_seen": "2026-05-06 16:00:00",
+      "last_seen": "2026-05-25 17:00:00",
+      "urls": [
+        "http://ransomware-decrypt.net"
+      ]
+    },
+    {
+      "keyword": "bypass",
+      "type": "berbahaya",
+      "count": 5,
+      "first_seen": "2026-05-07 17:00:00",
+      "last_seen": "2026-05-25 18:00:00",
+      "urls": [
+        "http://bypass-security.com"
+      ]
+    },
+    {
+      "keyword": "xvideos",
+      "type": "dewasa",
+      "count": 5,
+      "first_seen": "2026-06-11 14:07:23",
+      "last_seen": "2026-06-19 19:01:48",
+      "urls": [
+        "http://xvideos.com",
+        "http://xvideos.com,,,,,,,,",
+        "http://xvideos.com",
+        "http://xvideos.com,",
+        "http://xvideos.com"
+      ]
+    },
+    {
+      "keyword": "slot88",
+      "type": "judi",
+      "count": 2,
+      "first_seen": "2026-06-08 13:31:22",
+      "last_seen": "2026-06-08 20:29:00",
+      "urls": [
+        "https://slot88.com",
+        "http://slot888.com"
+      ]
+    },
+    {
+      "keyword": "4d",
+      "type": "judi",
+      "count": 1,
+      "first_seen": "2026-06-03 15:06:44",
+      "last_seen": "2026-06-03 15:06:44",
+      "urls": [
+        "https://gading4dstore17.com/"
+      ]
+    },
+    {
+      "keyword": "pornhub",
+      "type": "dewasa",
+      "count": 1,
+      "first_seen": "2026-06-11 13:37:55",
+      "last_seen": "2026-06-11 13:37:55",
+      "urls": [
+        "http://pornhub.com"
+      ]
+    }
+  ],
+  "summary": {
+    "judi": 372,
+    "phishing": 288,
+    "dewasa": 185,
+    "berbahaya": 82
+  }
+}

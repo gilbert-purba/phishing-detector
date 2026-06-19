@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasil Deteksi — SafeURL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: #0f1117;
+        color: #fff;
+        min-height: 100vh;
+      }
+      nav {
+        background: #1a1d27;
+        padding: 16px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #2a2d3a;
+      }
+      .logo {
+        font-size: 20px;
+        font-weight: 700;
+        color: #4f8ef7;
+      }
+      .logo span {
+        color: #fff;
+      }
+      .nav-links a {
+        color: #9ca3af;
+        text-decoration: none;
+        margin-left: 24px;
+        font-size: 14px;
+      }
+      .nav-links a:hover {
+        color: #fff;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #6b7280;
+        font-size: 14px;
+        text-decoration: none;
+        margin-bottom: 32px;
+        transition: color 0.2s;
+      }
+      .back-btn:hover {
+        color: #fff;
+      }
+
+      /* VERDICT CARD */
+      .verdict-card {
+        border-radius: 20px;
+        padding: 36px;
+        margin-bottom: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .verdict-card.aman {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
+        border: 1px solid rgba(16, 185, 129, 0.3);
+      }
+      .verdict-card.phishing {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05));
+        border: 1px solid rgba(239, 68, 68, 0.3);
+      }
+      .verdict-card.berbahaya {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05));
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+      .verdict-icon {
+        font-size: 56px;
+        margin-bottom: 16px;
+      }
+      .verdict-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .verdict-title.aman {
+        color: #10b981;
+      }
+      .verdict-title.phishing {
+        color: #ef4444;
+      }
+      .verdict-title.berbahaya {
+        color: #f59e0b;
+      }
+      .verdict-url {
+        font-size: 13px;
+        color: #6b7280;
+        word-break: break-all;
+        margin-bottom: 20px;
+      }
+      .confidence-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .confidence-bar {
+        flex: 1;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 99px;
+        height: 10px;
+        overflow: hidden;
+      }
+      .confidence-fill {
+        height: 100%;
+        border-radius: 99px;
+        transition: width 1.2s ease;
+      }
+      .fill-aman {
+        background: #10b981;
+      }
+      .fill-phishing {
+        background: #ef4444;
+      }
+      .fill-berbahaya {
+        background: #f59e0b;
+      }
+      .confidence-pct {
+        font-size: 20px;
+        font-weight: 700;
+        min-width: 60px;
+        text-align: right;
+      }
+
+      /* SECTION CARD */
+      .section-card {
+        background: #1a1d27;
+        border: 1px solid #2a2d3a;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 16px;
+      }
+      .section-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 16px;
+      }
+
+      /* PREVIEW */
+      .preview-grid {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .preview-img {
+        width: 220px;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid #2a2d3a;
+      }
+      .preview-placeholder {
+        width: 220px;
+        height: 130px;
+        background: #0f1117;
+        border: 1px solid #2a2d3a;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #4b5563;
+        font-size: 12px;
+      }
+      .preview-meta h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+      .preview-meta p {
+        font-size: 13px;
+        color: #6b7280;
+        line-height: 1.7;
+      }
+
+      /* FEATURES */
+      .feature-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .feature-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        background: #0f1117;
+        border-radius: 10px;
+      }
+      .feature-name {
+        font-size: 13px;
+        color: #9ca3af;
+      }
+      .feature-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .feature-value {
+        font-size: 13px;
+        font-weight: 600;
+        min-width: 30px;
+        text-align: right;
+      }
+      .feature-bar {
+        width: 80px;
+        background: #2a2d3a;
+        border-radius: 99px;
+        height: 6px;
+        overflow: hidden;
+      }
+      .feature-bar-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: #4f8ef7;
+      }
+
+      /* ACTION BUTTONS */
+      .action-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 20px;
+        border-radius: 12px;
+        cursor: pointer;
+        border: none;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.2s;
+        text-align: left;
+      }
+      .btn-block {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+      .btn-block:hover {
+        background: rgba(239, 68, 68, 0.2);
+      }
+      .btn-report {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.2);
+      }
+      .btn-report:hover {
+        background: rgba(245, 158, 11, 0.2);
+      }
+      .btn-check-again {
+        background: rgba(79, 142, 247, 0.1);
+        color: #4f8ef7;
+        border: 1px solid rgba(79, 142, 247, 0.2);
+      }
+      .btn-check-again:hover {
+        background: rgba(79, 142, 247, 0.2);
+      }
+      .btn-copy {
+        background: rgba(255, 255, 255, 0.05);
+        color: #9ca3af;
+        border: 1px solid #2a2d3a;
+      }
+      .btn-copy:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      .btn-icon {
+        font-size: 20px;
+      }
+      .btn-text {
+        display: flex;
+        flex-direction: column;
+      }
+      .btn-label {
+        font-size: 13px;
+      }
+      .btn-desc {
+        font-size: 11px;
+        font-weight: 400;
+        opacity: 0.7;
+        margin-top: 2px;
+      }
+
+      /* TOAST */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #1a1d27;
+        border: 1px solid #2a2d3a;
+        border-radius: 12px;
+        padding: 14px 20px;
+        font-size: 14px;
+        display: none;
+        z-index: 999;
+      }
+      .toast.show {
+        display: block;
+      }
+
+      .loading-preview {
+        color: #4b5563;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid #2a2d3a;
+        border-top-color: #4f8ef7;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 600px) {
+        nav {
+          padding: 16px 20px;
+        }
+        .preview-grid {
+          grid-template-columns: 1fr;
+        }
+        .preview-img,
+        .preview-placeholder {
+          width: 100%;
+        }
+        .action-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Safe<span>URL</span></div>
+      <div class="nav-links">
+        <a href="/">Beranda</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/blocked">URL Diblokir</a>
+        <a href="/history">Riwayat</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <a href="/" class="back-btn">← Kembali ke Beranda</a>
+
+      <!-- Verdict -->
+      <div class="verdict-card" id="verdictCard">
+        <div class="verdict-icon" id="verdictIcon">⏳</div>
+        <div class="verdict-title" id="verdictTitle">Memuat...</div>
+        <div class="verdict-url" id="verdictURL"></div>
+        <div class="confidence-row">
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="confFill" style="width: 0%"></div>
+          </div>
+          <div class="confidence-pct" id="confPct">-</div>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="section-card">
+        <div class="section-title">👁️ Pratinjau Konten Halaman</div>
+        <div id="previewArea">
+          <div class="loading-preview">
+            <div class="spinner"></div>
+            Mengambil pratinjau konten...
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Features -->
+      <div class="section-card">
+        <div class="section-title">🔬 Fitur URL yang Paling Berpengaruh</div>
+        <div class="feature-list" id="featureList">
+          <div style="color: #4b5563; font-size: 13px">Memuat...</div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="section-card">
+        <div class="section-title">⚡ Tindakan</div>
+        <div class="action-grid">
+          <button class="action-btn btn-block" onclick="blockURL()">
+            <span class="btn-icon">🚫</span>
+            <span class="btn-text">
+              <span class="btn-label">Blokir URL Ini</span>
+              <span class="btn-desc">Tandai agar tidak terbuka lagi</span>
+            </span>
+          </button>
+          <button class="action-btn btn-report" onclick="reportURL()">
+            <span class="btn-icon">📢</span>
+            <span class="btn-text">
+              <span class="btn-label">Laporkan ke Komunitas</span>
+              <span class="btn-desc">Peringatkan pengguna lain</span>
+            </span>
+          </button>
+          <button class="action-btn btn-check-again" onclick="window.location.href = '/'">
+            <span class="btn-icon">🔍</span>
+            <span class="btn-text">
+              <span class="btn-label">Periksa URL Lain</span>
+              <span class="btn-desc">Kembali ke halaman utama</span>
+            </span>
+          </button>
+          <button class="action-btn btn-copy" onclick="copyURL()">
+            <span class="btn-icon">📋</span>
+            <span class="btn-text">
+              <span class="btn-label">Salin URL</span>
+              <span class="btn-desc">Salin ke clipboard</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // Ambil data dari sessionStorage (dikirim dari halaman utama)
+      const resultData = JSON.parse(sessionStorage.getItem("lastResult") || "null");
+      let currentURL = "";
+      let currentLabel = "";
+
+      const icons = { aman: "✅", phishing: "🎣", berbahaya: "⚠️" };
+      const titles = { aman: "URL Aman", phishing: "Phishing Terdeteksi!", berbahaya: "Konten Berbahaya!" };
+
+      if (resultData) {
+        currentURL = resultData.url;
+        currentLabel = resultData.result.label;
+        const label = resultData.result.label;
+
+        // Verdict card
+        const card = document.getElementById("verdictCard");
+        card.className = "verdict-card " + label;
+
+        document.getElementById("verdictIcon").textContent = icons[label] || "❓";
+
+        const titleEl = document.getElementById("verdictTitle");
+        titleEl.textContent = titles[label] || label;
+        titleEl.className = "verdict-title " + label;
+
+        document.getElementById("verdictURL").textContent = resultData.url;
+
+        const fill = document.getElementById("confFill");
+        fill.className = "confidence-fill fill-" + label;
+        setTimeout(() => {
+          fill.style.width = resultData.result.confidence + "%";
+        }, 100);
+        document.getElementById("confPct").textContent = resultData.result.confidence + "%";
+
+        // Top features
+        const featureList = document.getElementById("featureList");
+        if (resultData.result.top_features) {
+          featureList.innerHTML = resultData.result.top_features
+            .map(
+              (f) => `
+        <div class="feature-item">
+          <span class="feature-name">${f.name.replace(/_/g, " ")}</span>
+          <div class="feature-right">
+            <div class="feature-bar">
+              <div class="feature-bar-fill" style="width:${f.importance * 5}%"></div>
+            </div>
+            <span class="feature-value">${f.value}</span>
+          </div>
+        </div>
+      `,
+            )
+            .join("");
+        }
+
+        // Load preview
+        loadPreview(resultData.url);
+      } else {
+        // Kalau tidak ada data, redirect ke home
+        window.location.href = "/";
+      }
+
+      async function loadPreview(url) {
+        try {
+          const res = await fetch("/preview", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url }),
+          });
+          const data = await res.json();
+
+          let imgHTML =
+            data.accessible && data.screenshot
+              ? `<img class="preview-img" src="${data.screenshot}" onerror="this.outerHTML='<div class=preview-placeholder>📵<span>Screenshot tidak tersedia</span></div>'" alt="Screenshot">`
+              : `<div class="preview-placeholder">📵<span>Tidak dapat diakses</span></div>`;
+
+          document.getElementById("previewArea").innerHTML = `
+        <div class="preview-grid">
+          ${imgHTML}
+          <div class="preview-meta">
+            <h3>${data.title || "Tidak ada judul"}</h3>
+            <p>${data.description || data.text_preview || "Tidak ada deskripsi tersedia untuk halaman ini."}</p>
+          </div>
+        </div>
+      `;
+        } catch (e) {
+          document.getElementById("previewArea").innerHTML = `
+        <div class="preview-grid">
+          <div class="preview-placeholder">❌<span>Gagal memuat</span></div>
+          <div class="preview-meta"><p style="color:#6b7280">Pratinjau tidak tersedia.</p></div>
+        </div>
+      `;
+        }
+      }
+
+      function blockURL() {
+        const blocked = JSON.parse(localStorage.getItem("blockedURLs") || "[]");
+        const domain = extractDomain(currentURL);
+        if (!blocked.some((b) => b.url === currentURL)) {
+          blocked.push({ url: currentURL, domain, category: currentLabel, timestamp: new Date().toLocaleString("id-ID") });
+          localStorage.setItem("blockedURLs", JSON.stringify(blocked));
+          showToast("🚫 URL berhasil diblokir!");
+        } else {
+          showToast("ℹ️ URL ini sudah diblokir");
+        }
+      }
+
+      async function reportURL() {
+        try {
+          await fetch("/report", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: currentURL, category: currentLabel }),
+          });
+          showToast("📢 Laporan berhasil dikirim!");
+        } catch (e) {
+          showToast("❌ Gagal mengirim laporan");
+        }
+      }
+
+      function copyURL() {
+        navigator.clipboard.writeText(currentURL);
+        showToast("📋 URL disalin!");
+      }
+
+      function extractDomain(url) {
+        try {
+          return new URL(url).hostname;
+        } catch {
+          return url;
+        }
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3000);
+      }
+    </script>
+  </body>
+</html>
